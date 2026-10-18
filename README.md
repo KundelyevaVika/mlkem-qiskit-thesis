@@ -39,4 +39,6 @@ Prešla som si matematické základy tém: komplexne združené čísla, matice 
 12.10 - 18.10:
 Prešla som si matematické základy tém: Veta o nemožnosti klonovania, Deutschov algoritmus, konštantná funkcia, vyvážená funkcia, Deutschov-Jozsov algoritmus, Bernsteinov-Vaziraniho algoritmus, kvantová Fourierova transformácia, algoritmus kvantového odhadu fázy, základy Shorovho algoritmu.
 
+Inicializovala som repozitár.
+
 19.10 - 25.10:
