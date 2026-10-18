@@ -1,12 +1,4 @@
-## Kontext a aktuálny stav
-Aká je aktuálna situácia a stav riešenia? Ako podobné problémy riešia iní?
-
-Existujúce riešenia:
-
-- Brute force (útok hrubou silou) – klasické postupné prehľadávanie všetkých možných riešení.
-- Groverov algoritmus – kvantový vyhľadávací algoritmus, ktorý využíva kvantovú superpozíciu a interferenciu. Znižuje počet potrebných kontrol z N približne na √N.
-
-Správa o priebehu mojej práce:
+## Správa o priebehu mojej práce:
 
 31.08 – 06.09:
 
