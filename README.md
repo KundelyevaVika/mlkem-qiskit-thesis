@@ -42,3 +42,4 @@ Prešla som si matematické základy tém: Veta o nemožnosti klonovania, Deutsc
 Inicializovala som repozitár.
 
 19.10 - 25.10:
+Pridala som poznámky, ktoré som si robila počas celého obdobia, keď som sa učila teóriu.
