@@ -27,4 +27,26 @@ def run(kem_name, n_iter = 1000):
             # check if Bob's shared key and Alice's shared key are the same
             assert ss_alice == ss_bob
 
-            sizes = {"pk":len(pk), }
+            # dictionary with sizes of fields
+            sizes = {"pk":len(pk), "sk":len(sk), "ct":len(ct), "ss":len(ss_bob)}
+
+            # calculate mean time of encapsulation
+            # perf_counter() - the most precise timer for tiny intervals
+            t0 = time.perf_counter()
+            for _ in range(n_iter):
+                bob.encap_secret(pk)
+            t_enc = (time.perf_counter() - t0) / n_iter
+            
+            t0 = time.perf_counter()
+            for _ in range(n_iter):
+                alice.decap_secret(ct)
+            t_dec = (time.perf_counter() - t0) / n_iter
+    return sizes, t_enc, t_dec
+
+print(run("ML-KEM-512"))
+for name in ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]:
+    sizes, t_enc, t_dec = run(name)
+    # * 1e6 - transform seconds into microseconds
+    print(name, sizes, f"t_enc: {t_enc * 1e6:.1f} t_dec: {t_dec * 1e6:.1f}")
+
+# program runs a bit slower on Python than on C becuase of the Python wrapper
