@@ -49,3 +49,7 @@
 - Implementovala som prvú ukážkovú úlohu Ring-LWE v Pythone.
 
 - Implementovala som hrubú silu na ukážkovej úlohe Ring-LWE v Pythone.
+
+- Prešla som si teóriu Groverovho algoritmu.
+
+- Implementovala som jednoduchý Groverov algoritmus v Pythone.
