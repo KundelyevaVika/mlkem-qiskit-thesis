@@ -53,3 +53,7 @@
 - Prešla som si teóriu Groverovho algoritmu.
 
 - Implementovala som jednoduchý Groverov algoritmus v Pythone.
+
+26.10 - 01.11:
+
+- Pomocou Groverovho algoritmu som označila jeden stav zo 4 stavov, jeden stav z 8 stavov a dva stavy v malom vyhľadávacom priestore v kvantových obvodoch v Pythone.
