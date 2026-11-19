@@ -1,3 +1,43 @@
-.venv/
+# --- Python ---
 __pycache__/
+*.py[cod]
+
+# --- virtual environments ---
+.venv/
+venv/
+
+# --- tests ---
+.pytest_cache/
+
+# --- Jupyter ---
 .ipynb_checkpoints/
+
+# --- secrets / local settings ---
+.env
+*.token
+qiskit_ibm_token*
+
+# --- LaTeX build files (thesis/) ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# --- OS files ---
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- editor ---
+.vscode/*
+!.vscode/settings.json
