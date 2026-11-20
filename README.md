@@ -68,18 +68,18 @@
 
 16.11 - 22.11:
 
-- прошла все материалы по своим нотаткам подробнее
-- сделала схему работы криптографии с ML-KEM
-- создала функции кодирования и декодирования секрета с помощью битовых строк, создания всех возможных комбинаций коэффициентов для кандидатов
-- проверила работоспособность функций с помощью метода перебора
-- посчитала на листке бумаги пример который буду решать с помощью алгоритма Гровера
-- создала функцию-предикат для кандидата, функцию для нахождения всех валидных кандидатов
-- имплементировала первую квантовую атаку с помощью алогритма Гровера. В этом задании Оракулу заранее дала битовые строки-ответы, поэтому он знал ответы.
-- запустила итерацию "оракул + диффузия" 0 раз
-- запустила итерацию "оракул + диффузия" 1 раз
-- запустила итерацию "оракул + диффузия" оптимальное количество раз
-- запустила итерацию "оракул + диффузия" слишком много раз
-- иземерила
-- сравнила результаты
-- посчитала вероятность измерения 
-- вывела схемы и результаты измерений в виде изображений
+- podrobnejšie som si prešla všetky materiály podľa svojich poznámok
+- vytvorila som schému fungovania kryptografie s ML-KEM
+- vytvorila som funkcie na kódovanie a dekódovanie tajomstva pomocou bitových reťazcov a na vytvorenie všetkých možných kombinácií koeficientov pre kandidátov
+- overila som funkčnosť funkcií metódou úplného prehľadávania (otestovaním všetkých možností)
+- na papieri som vypočítala príklad, ktorý budem riešiť pomocou Groverovho algoritmu
+- vytvorila som predikátovú funkciu pre kandidáta a funkciu na nájdenie všetkých platných kandidátov
+- implementovala som prvý kvantový útok pomocou Groverovho algoritmu. V tejto úlohe som orákulu vopred dala bitové reťazce s odpoveďami, takže odpovede poznal.
+- spustila som iteráciu „orákulum + difúzia“ 0-krát
+- spustila som iteráciu „orákulum + difúzia“ 1-krát
+- spustila som iteráciu „orákulum + difúzia“ optimálny počet krát
+- spustila som iteráciu „orákulum + difúzia“ príliš veľa krát
+- vykonala som merania
+- porovnala som výsledky
+- vypočítala som pravdepodobnosť nameranie platného tajomstva
+- zobrazila som obvody a výsledky meraní vo forme obrázkov
