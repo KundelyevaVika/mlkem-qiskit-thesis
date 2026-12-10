@@ -83,3 +83,16 @@
 - porovnala som výsledky
 - vypočítala som pravdepodobnosť nameranie platného tajomstva
 - zobrazila som obvody a výsledky meraní vo forme obrázkov
+
+23.11 - 29.11:
+
+- Nič som neurobila.
+
+30.11 - 06.12:
+
+- Nič som neurobila.
+
+07.12 - 13.12:
+
+- vytvorila som Constraint-Based Oracle, ktorý sám nájde a označí správne stavy.
+- vykonala som škálovacie experimenty s počtom koeficientov v rozsahu 1 – 4 v ideálnej simulácii.
