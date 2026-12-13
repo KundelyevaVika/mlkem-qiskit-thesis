@@ -2,6 +2,7 @@ from itertools import product
 import math
 from qiskit import QuantumCircuit
 from qiskit.circuit.library import grover_operator, MCMTGate, ZGate
+from qiskit.circuit.library import grover_operator
 
 def mod_q(x, q):
     """Return x reduced modulo q, in the range {0, ..., q-1}."""
@@ -399,3 +400,46 @@ def constraint_oracle(a, t, q, B):
             oracle.x(zeros)
 
     return oracle
+
+def build_final_circuit(oracle, marked_states, num_iterations=None):
+    """H on all qubits, then num_iterations Grover iterations, then measurement.
+
+    If num_iterations is None, the optimal number is used.
+    """
+    if num_iterations is None:
+        num_iterations = optimal_num_iterations(marked_states)
+
+    # create Grover operator: oracle + diffusion    
+    grover_orac_dif = grover_operator(oracle)
+    final_circuit = QuantumCircuit(oracle.num_qubits, name="Final circuit")
+    # first Hadamard gate
+    # range() - which qubits the gate will affect (here all)
+    final_circuit.h(range(oracle.num_qubits))
+    for _ in range(num_iterations):
+        # inplace means compose() will change final_circuit, otherwise it would return a copy
+        final_circuit.compose(grover_orac_dif, inplace=True)
+
+    # measure_all() adds instruction to measure qubits but DON'T measure them
+    final_circuit.measure_all()
+    
+    return final_circuit
+
+# ReadoutError - qubit measurement error
+from qiskit_aer.noise import NoiseModel, depolarizing_error, ReadoutError
+
+# p1 - probability of error on one-qubit gate
+# p2 - probability of error on two-qubit gate
+# p_readout - qubit measurement error
+# FakeBrisbane has similar function but with different parameters for each gate and qubit
+def synthetic_noise(p1, p2, p_readout):
+    """Simple noise model: depolarizing errors on gates + readout error."""
+    noise = NoiseModel()
+    # add one-qubit gate error
+    # depolarization - simpliest error when the state of a qubit is replaced by another with probability p
+    noise.add_all_qubit_quantum_error(depolarizing_error(p1, 1), ["x", "sx", "rz", "h"])
+    # add two-qubits gate error
+    noise.add_all_qubit_quantum_error(depolarizing_error(p2, 2), ["cx", "ecr"])
+    # add quibit measurement error
+    noise.add_all_qubit_readout_error(ReadoutError([[1 - p_readout, p_readout],
+                                                    [p_readout, 1 - p_readout]]))
+    return noise
