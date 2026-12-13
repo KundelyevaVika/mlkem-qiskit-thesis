@@ -96,3 +96,5 @@
 
 - vytvorila som Constraint-Based Oracle, ktorý sám nájde a označí správne stavy.
 - vykonala som škálovacie experimenty s počtom koeficientov v rozsahu 1 – 4 v ideálnej simulácii.
+- vykonala som experiment s vlastnou simuláciou šumu a so šumovým modelom založeným na reálnom zariadení IBM.
+- pripravila som kód na spustenie na reálnom kvantovom počítači IBM.
